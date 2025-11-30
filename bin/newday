@@ -1,0 +1,40 @@
+#! /usr/bin/ruby
+# frozen_string_literal: true
+
+def append_new_executable(day_number)
+  File.open("dune", "a") do |f|
+    f.puts <<~OCAML
+      (executable
+        (public_name day#{day_number})
+        (name day#{day_number})
+        (libraries core)
+        (modules Day#{day_number}))
+    OCAML
+  end
+end
+
+def create_new_file(day_number)
+  File.open("day#{day_number}.ml", "w") do |f|
+    f.puts <<~OCAML
+      open Core
+
+      let read_lines = try
+        In_channel.read_lines "../data/day1" |> Option.return
+      with
+      | Sys_error(_) -> None
+
+      let () = match read_lines with
+      | Some(l) -> List.length l |> printf "Data found with %d lines\\n"
+      | _ -> printf "No data file found\\n"
+    OCAML
+  end
+end
+
+now = Time.now
+year = now.year
+day = ARGV.any? ? ARGV[0] : now.day
+
+Dir.chdir(File.expand_path("../#{year}/bin", __dir__)) do
+  append_new_executable(day)
+  create_new_file(day)
+end
