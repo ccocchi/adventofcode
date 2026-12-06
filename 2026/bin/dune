@@ -19,3 +19,8 @@
   (name day4)
   (libraries core)
   (modules Day4))
+(executable
+  (public_name day5)
+  (name day5)
+  (libraries core)
+  (modules Day5))
