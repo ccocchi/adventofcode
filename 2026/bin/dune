@@ -24,3 +24,14 @@
   (name day5)
   (libraries core)
   (modules Day5))
+(executable
+  (public_name day6)
+  (name day6)
+  (libraries core)
+  (preprocess (pps ppx_jane))
+  (modules Day6))
+(executable
+  (public_name day7)
+  (name day7)
+  (libraries core re)
+  (modules Day7))
