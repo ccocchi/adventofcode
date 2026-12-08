@@ -34,4 +34,5 @@
   (public_name day7)
   (name day7)
   (libraries core re)
+  (preprocess (pps ppx_jane))
   (modules Day7))
