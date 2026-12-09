@@ -36,3 +36,8 @@
   (libraries core re)
   (preprocess (pps ppx_jane))
   (modules Day7))
+(executable
+  (public_name day8)
+  (name day8)
+  (libraries core)
+  (modules Day8))
