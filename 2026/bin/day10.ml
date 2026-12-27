@@ -9,8 +9,6 @@ module Point = struct
   include Comparable.Make (T)
 end
 
-(* type dir = Up | Down | Left | Right [@@deriving equal, compare, hash, sexp_of] *)
-
 module Step = struct
   type t = {
     pos: Point.t;

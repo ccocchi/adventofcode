@@ -53,3 +53,9 @@
   (libraries core bheap)
   (preprocess (pps ppx_jane))
   (modules Day10))
+(executable
+  (public_name day11)
+  (name day11)
+  (libraries core re diet)
+  (preprocess (pps ppx_jane))
+  (modules Day11))
